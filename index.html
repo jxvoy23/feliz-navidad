@@ -74,9 +74,7 @@
     }
 
     button:focus-visible,
-    a:focus-visible,
-    [role="button"]:focus-visible,
-    input[type="range"]:focus-visible {
+    [role="button"]:focus-visible {
       outline: 3px solid #fff;
       outline-offset: 3px;
     }
@@ -376,179 +374,35 @@
       color: var(--gold-bright);
     }
 
-    /* Music Player Panel */
-    .music-panel {
-      background: rgba(6, 12, 28, 0.55);
-      border: 1px solid rgba(255, 227, 161, 0.24);
-      border-radius: 18px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      text-align: left;
-    }
-
-    .music-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .play-btn {
-      flex-shrink: 0;
+    /* Keep both effects within reach without adding a row below the tree. */
+    .tree-control {
+      position: absolute;
+      z-index: 1;
+      top: 12%;
       width: 44px;
       height: 44px;
+      display: grid;
+      place-items: center;
       border-radius: 50%;
-      border: 0;
-      background: linear-gradient(135deg, #ffe391 0%, #f5b638 100%);
-      color: #361300;
-      font-size: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 14px rgba(245, 182, 56, 0.35);
-      transition: transform 0.15s ease;
-    }
-
-    .play-btn:hover {
-      transform: scale(1.06);
-    }
-
-    .track-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .track-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .track-sub {
-      font-size: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
       color: var(--gold);
-      margin-top: 1px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
-    .eq {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 11px;
-      opacity: 0.35;
+    .tree-control:hover, .tree-control:focus-visible {
+      background: rgba(255, 227, 161, 0.16);
     }
 
-    .eq.active {
-      opacity: 1;
-    }
-
-    .eq i {
-      display: block;
-      width: 3px;
-      height: 4px;
-      background: var(--gold-bright);
-      border-radius: 2px;
-    }
-
-    .eq.active i:nth-child(1) { animation: eq 0.6s infinite alternate; }
-    .eq.active i:nth-child(2) { animation: eq 0.45s 0.15s infinite alternate; }
-    .eq.active i:nth-child(3) { animation: eq 0.7s 0.25s infinite alternate; }
-
-    @keyframes eq {
-      from { height: 3px; }
-      to { height: 11px; }
-    }
-
-    .scrubber-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .scrubber-row.hidden {
-      display: none;
-    }
-
-    .time-label {
-      font-size: 11.5px;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-soft);
-      min-width: 34px;
-    }
-
-    #seekBar {
-      flex: 1;
-      accent-color: var(--gold-bright);
-      height: 5px;
-      cursor: pointer;
-    }
-
-    .music-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .pill-btn {
-      flex: 1 1 auto;
-      border: 1px solid rgba(255, 227, 161, 0.34);
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.09);
-      color: #fff;
-      padding: 8px 13px;
-      font-size: 13px;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-
-    .pill-btn:hover {
-      background: rgba(255, 255, 255, 0.17);
-      transform: translateY(-1px);
-    }
-
-    /* Action Buttons */
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    .yt-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 11px 16px;
-      border-radius: 99px;
-      background: linear-gradient(135deg, #ffe082 0%, #f5be41 100%);
-      color: #3a1500;
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-      box-shadow: 0 6px 18px rgba(245, 190, 65, 0.25);
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .yt-link:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-    }
+    #snowBtn { left: 0; }
+    #muteBtn { right: 0; }
+    #muteBtn .off, #muteBtn[aria-pressed="true"] .on { display: none; }
+    #muteBtn[aria-pressed="true"] .off { display: block; }
 
     .bless {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 227, 161, 0.16);
+      margin-top: 14px;
     }
 
-    .bless h2 {
+    #card .bless h2 {
       font-size: clamp(36px, 10vw, 48px);
       margin-bottom: 6px;
     }
@@ -565,6 +419,24 @@
       font-size: 13.5px;
       font-weight: 700;
       color: var(--gold);
+    }
+
+    @media (max-width: 560px), (max-height: 780px) {
+      body { padding: 10px; }
+      #card { padding: 14px 12px 16px; }
+      #lights { margin-bottom: 8px; }
+      #card h2 { font-size: clamp(34px, 10vw, 45px); margin-bottom: 6px; }
+      .verses { margin: 8px 0; padding: 8px 10px; }
+      .verse { line-height: 1.38; }
+      .verse + .verse { margin-top: 6px; padding-top: 6px; }
+      .verse small { margin-top: 0; }
+      #tree { width: min(86%, clamp(226px, 34svh, 278px)); }
+      .blessing-box { margin: 4px 0 0; padding: 8px; gap: 2px; }
+      #wish { font-size: 16px; line-height: 1.35; }
+      .progress-pill { margin-top: 3px; }
+      .bless { margin-top: 12px; }
+      #card .bless h2 { font-size: clamp(34px, 9.8vw, 44px); }
+      .sign { line-height: 1.4; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -610,6 +482,20 @@
     </section>
 
     <div class="tree-stage">
+      <button id="snowBtn" class="tree-control" type="button" aria-label="More snow · Más nieve" title="More snow · Más nieve">
+        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20m-3-18 3 3 3-3M9 20l3-3 3 3"/>
+          <path transform="rotate(60 12 12)" d="M12 2v20m-3-18 3 3 3-3M9 20l3-3 3 3"/>
+          <path transform="rotate(120 12 12)" d="M12 2v20m-3-18 3 3 3-3M9 20l3-3 3 3"/>
+        </svg>
+      </button>
+      <button id="muteBtn" class="tree-control" type="button" aria-label="Mute sound · Silenciar" aria-pressed="false" title="Mute sound · Silenciar">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+          <path class="off" d="M16 9l6 6m0-6-6 6"/>
+        </svg>
+      </button>
       <svg id="tree" viewBox="0 0 300 334" role="img" aria-label="Interactive Christmas tree with glowing ornaments and star">
         <defs>
           <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
@@ -653,38 +539,6 @@
       <div id="progressPill" class="progress-pill">0 / 8 blessings · bendiciones</div>
     </div>
 
-    <section class="music-panel" aria-label="Card music player">
-      <div class="music-top">
-        <button id="playPauseBtn" class="play-btn" type="button" aria-label="Play or pause music">▶</button>
-        <div class="track-meta">
-          <div id="trackTitle" class="track-title">Medley Coritos de Navidad · Maverick City Música</div>
-          <div class="track-sub">
-            <span id="eqBars" class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span id="trackModeLabel">Embedded MP3 · Audio incluido</span>
-          </div>
-        </div>
-      </div>
-
-      <div id="scrubberRow" class="scrubber-row">
-        <span id="curTime" class="time-label">0:00</span>
-        <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Song progress">
-        <span id="durTime" class="time-label">4:26</span>
-      </div>
-
-      <div class="music-controls">
-        <button id="nextTrackBtn" class="pill-btn" type="button">🎵 Switch music · Cambiar música</button>
-        <button id="muteBtn" class="pill-btn" type="button">🔊 Sound on · Sonido</button>
-      </div>
-    </section>
-
-    <div class="actions">
-      <a id="videoLink" class="yt-link" href="https://www.youtube.com/watch?v=xRXNkKmGvcs" target="_blank" rel="noopener">
-        ▶ Coritos de Navidad · Maverick City Música (YouTube)
-      </a>
-      <button id="snowBtn" class="pill-btn" type="button">❄️ More Snow · Más nieve</button>
-      <button id="replayBtn" class="pill-btn" type="button">✉️ Replay Envelope · Cerrar sobre</button>
-    </div>
-
     <footer class="bless">
       <h2>God bless you<br><span lang="es">¡Dios te bendiga!</span></h2>
       <p class="sign">
@@ -695,7 +549,7 @@
     </footer>
   </main>
 
-  <audio id="mp3Audio" preload="auto" src="card-music.mp3"></audio>
+  <audio id="mp3Audio" preload="auto" src="card-music.mp3?v=2"></audio>
 
   <script>
     const $ = id => document.getElementById(id);
@@ -826,36 +680,11 @@
       }
     });
 
-    // Audio System: Embedded MP3 (track 0) + Synthesized Hymns (tracks 1 & 2)
-    const mp3Audio = $('mp3Audio');
-    const tracks = [
-      {
-        type: 'mp3',
-        title: 'Medley Coritos de Navidad · Maverick City Música',
-        sub: 'Embedded MP3 · Audio incluido'
-      },
-      {
-        type: 'synth',
-        title: 'Joy to the World · ¡Al mundo paz!',
-        sub: 'Chime Hymn · Himno en campanas',
-        beat: 0.4,
-        score: 'C5:2 B4:1.5 A4:.5 G4:3 F4 E4:2 D4:2 C4:3 G4 A4:3 A4 B4:3 B4 C5:4'
-      },
-      {
-        type: 'synth',
-        title: 'Silent Night · Noche de paz',
-        sub: 'Chime Hymn · Himno en campanas',
-        beat: 0.42,
-        score: 'G4:1.5 A4:.5 G4 E4:3 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 B4:3 C5:2 C5 G4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 F5:1.5 D5:.5 B4 C5:3 E5:3 C5:1.5 G4:.5 E4 G4:1.5 F4:.5 D4 C4:5'
-      }
-    ];
-
-    let trackIdx = 0;
-    let isPlaying = false;
-    let isMuted = false;
+    // The audio file already starts at 0:04 of the original recording.
+    const music = $('mp3Audio');
+    const muteButton = $('muteBtn');
     let ac = null;
-    let synthBus = null;
-    let synthTimer = null;
+    let resumeOnReturn = false;
 
     function ensureAudioContext() {
       if (!ac) {
@@ -865,12 +694,6 @@
       if (ac && ac.state === 'suspended') {
         ac.resume().catch(() => {});
       }
-    }
-
-    function noteFreq(n) {
-      const m = n.match(/([A-G])(#?)(\d)/);
-      const map = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-      return 440 * Math.pow(2, (map[m[1]] + (m[2] ? 1 : 0) + 12 * (+m[3] + 1) - 69) / 12);
     }
 
     function playTone(freq, start, dur, vol, out) {
@@ -890,171 +713,52 @@
     }
 
     function playChime(freq) {
-      if (isMuted) return;
+      if (music.muted || document.hidden) return;
       ensureAudioContext();
       if (ac) playTone(freq, ac.currentTime, 0.28, 0.1, ac.destination);
     }
 
-    function stopSynth() {
-      clearTimeout(synthTimer);
-      synthTimer = null;
-      if (synthBus) {
-        try { synthBus.disconnect(); } catch (e) {}
-        synthBus = null;
-      }
+    function setMuted(muted) {
+      music.muted = muted;
+      muteButton.setAttribute('aria-pressed', String(muted));
+      muteButton.title = muted ? 'Turn on sound · Activar sonido' : 'Mute sound · Silenciar';
     }
 
-    function startSynthTrack(track) {
-      stopSynth();
-      ensureAudioContext();
-      if (!ac || isMuted) return;
-      synthBus = ac.createGain();
-      synthBus.connect(ac.destination);
-      let t = ac.currentTime + 0.1;
-      track.score.split(' ').forEach(token => {
-        const [note, beats = '1'] = token.split(':');
-        const dur = parseFloat(beats) * track.beat;
-        playTone(noteFreq(note) * 2, t, dur, 0.12, synthBus);
-        t += dur;
+    function playMusic() {
+      if (music.ended) return;
+      music.play().catch(error => {
+        // If the browser requires another gesture, the speaker can enable sound.
+        if (error.name !== 'AbortError') setMuted(true);
       });
-      synthTimer = setTimeout(() => {
-        if (isPlaying && tracks[trackIdx].type === 'synth') {
-          startSynthTrack(tracks[trackIdx]);
-        }
-      }, Math.max(500, (t - ac.currentTime + 1.1) * 1000));
     }
 
-    function formatTime(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return '0:00';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
-    }
-
-    function syncPlayerUI() {
-      const tr = tracks[trackIdx];
-      $('trackTitle').textContent = tr.title;
-      $('trackModeLabel').textContent = tr.sub;
-      $('playPauseBtn').textContent = isPlaying ? '⏸' : '▶';
-      $('eqBars').classList.toggle('active', isPlaying && !isMuted);
-      $('muteBtn').textContent = isMuted ? '🔇 Muted · Sin sonido' : '🔊 Sound on · Sonido';
-      $('scrubberRow').classList.toggle('hidden', tr.type !== 'mp3');
-    }
-
-    function startCurrentTrack() {
-      const tr = tracks[trackIdx];
-      isPlaying = true;
-      if (tr.type === 'mp3') {
-        stopSynth();
-        mp3Audio.muted = isMuted;
-        mp3Audio.play().catch(() => {
-          isPlaying = false;
-          syncPlayerUI();
-        });
-      } else {
-        mp3Audio.pause();
-        startSynthTrack(tr);
-      }
-      syncPlayerUI();
-    }
-
-    function pauseAllMusic() {
-      isPlaying = false;
-      mp3Audio.pause();
-      stopSynth();
-      syncPlayerUI();
-    }
-
-    mp3Audio.addEventListener('loadedmetadata', () => {
-      if (Number.isFinite(mp3Audio.duration)) {
-        $('seekBar').max = mp3Audio.duration;
-        $('durTime').textContent = formatTime(mp3Audio.duration);
-      }
+    muteButton.addEventListener('click', () => {
+      setMuted(!music.muted);
+      if (!music.muted && music.paused && !music.ended) playMusic();
     });
 
-    mp3Audio.addEventListener('timeupdate', () => {
-      if (Number.isFinite(mp3Audio.currentTime)) {
-        $('seekBar').value = mp3Audio.currentTime;
-        $('curTime').textContent = formatTime(mp3Audio.currentTime);
-      }
-    });
-
-    mp3Audio.addEventListener('ended', () => {
-      mp3Audio.currentTime = 0;
-      if (isPlaying && tracks[trackIdx].type === 'mp3') {
-        mp3Audio.play().catch(() => {
-          isPlaying = false;
-          syncPlayerUI();
-        });
-      }
-    });
-
-    $('seekBar').addEventListener('input', e => {
-      const val = parseFloat(e.target.value);
-      if (Number.isFinite(val)) {
-        mp3Audio.currentTime = val;
-        $('curTime').textContent = formatTime(val);
-      }
-    });
-
-    $('playPauseBtn').addEventListener('click', () => {
-      if (isPlaying) {
-        pauseAllMusic();
-      } else {
-        isMuted = false;
-        startCurrentTrack();
-      }
-    });
-
-    $('nextTrackBtn').addEventListener('click', () => {
-      trackIdx = (trackIdx + 1) % tracks.length;
-      isMuted = false;
-      startCurrentTrack();
-    });
-
-    $('muteBtn').addEventListener('click', () => {
-      isMuted = !isMuted;
-      mp3Audio.muted = isMuted;
-      if (tracks[trackIdx].type === 'synth') {
-        if (isMuted) stopSynth();
-        else if (isPlaying) startSynthTrack(tracks[trackIdx]);
-      }
-      syncPlayerUI();
-    });
-
-    $('videoLink').addEventListener('click', () => {
-      pauseAllMusic();
-    });
-
-    // Envelope Open & Replay
     $('env').addEventListener('click', () => {
-      const envBtn = $('env');
-      envBtn.classList.add('opening');
-      burst(envBtn.getBoundingClientRect(), 85);
-      ensureAudioContext();
-      startCurrentTrack();
-
+      const envelope = $('env');
+      // Play directly on the tap, even while the flap animation is running.
+      playMusic();
+      envelope.classList.add('opening');
+      burst(envelope.getBoundingClientRect(), 85);
       setTimeout(() => {
         $('intro').classList.add('hidden');
         $('card').classList.add('visible');
-        envBtn.classList.remove('opening');
+        window.scrollTo(0, 0);
       }, still ? 0 : 420);
-    });
-
-    $('replayBtn').addEventListener('click', () => {
-      pauseAllMusic();
-      $('card').classList.remove('visible');
-      $('intro').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    }, { once: true });
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
+        resumeOnReturn = !music.paused && !music.ended;
+        if (resumeOnReturn) music.pause();
         if (ac) ac.suspend().catch(() => {});
-        if (isPlaying && tracks[trackIdx].type === 'mp3') mp3Audio.pause();
       } else {
+        if (resumeOnReturn) playMusic();
+        resumeOnReturn = false;
         if (ac) ac.resume().catch(() => {});
-        if (isPlaying && tracks[trackIdx].type === 'mp3') mp3Audio.play().catch(() => {});
       }
     });
 
@@ -1162,7 +866,6 @@
       requestAnimationFrame(renderFrame);
     }
 
-    syncPlayerUI();
     requestAnimationFrame(renderFrame);
   </script>
 </body>
